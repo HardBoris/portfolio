@@ -5,15 +5,13 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 2,
-    borderColor: "red",
   },
   imageContainer: {
     width: 200,
     height: 200,
     margin: 5,
   },
-  buttonContainer: {
+  textContainer: {
     width: 300,
     height: 50,
     margin: 5,
@@ -22,5 +20,10 @@ export const styles = StyleSheet.create({
     width: 300,
     height: 50,
     margin: 5,
+  },
+  texto: {
+    fontSize: 30,
+    fontWeight: "bold",
+    textAlign: "center",
   },
 });
