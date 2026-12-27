@@ -12,7 +12,7 @@ export function ImageBG({ circle, ...rest }: ImageBGProps) {
     <Image
       {...rest}
       style={circle ? [styles.bgImage, styles.bgCircle] : styles.bgImage}
-      resizeMode="center"
+      resizeMode="contain"
     />
   );
 }
