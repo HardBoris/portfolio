@@ -30,4 +30,14 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     //borderWidth: 1,
   },
+  textContainer: {
+    width: 300,
+    height: 50,
+    margin: 5,
+  },
+  texto: {
+    fontSize: 30,
+    fontWeight: "bold",
+    textAlign: "center",
+  },
 });
