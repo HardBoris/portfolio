@@ -1,24 +1,25 @@
-import React from "react";
-import { Pressable, Text } from "react-native";
-import * as WebBrowser from "expo-web-browser";
+import React, { ComponentProps } from "react";
+import { Pressable, Text, Linking } from "react-native";
 import { styles } from "./styles";
+import { FontAwesome } from "@expo/vector-icons";
 
 interface LinkerBGProps {
   rota: string;
-  caption: string;
+  caption?: string;
+  icon?: ComponentProps<typeof FontAwesome>["name"];
 }
 
-export function LinkerBG({ rota, caption }: LinkerBGProps) {
-  const openSite = async () => {
-    await WebBrowser.openBrowserAsync(`${rota}`);
-  };
+export function LinkerBG({ rota, caption, icon }: LinkerBGProps) {
   return (
     <Pressable
       style={styles.linker}
       accessibilityRole="link"
-      onPress={openSite}
+      onPress={() => Linking.openURL(rota)}
     >
-      <Text style={styles.linkCaption}>{caption}</Text>
+      <Text style={styles.linkCaption}>
+        <FontAwesome name={icon} size={30} />
+        {caption}
+      </Text>
     </Pressable>
   );
 }

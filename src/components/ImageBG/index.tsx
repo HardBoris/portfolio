@@ -3,8 +3,16 @@ import { Image, ImageProps } from "react-native";
 
 import { styles } from "./styles";
 
-type ImageBGProps = ImageProps;
+type ImageBGProps = ImageProps & {
+  circle: boolean;
+};
 
-export function ImageBG({ ...rest }: ImageBGProps) {
-  return <Image {...rest} style={styles.bgimage} resizeMode="center" />;
+export function ImageBG({ circle, ...rest }: ImageBGProps) {
+  return (
+    <Image
+      {...rest}
+      style={circle ? [styles.bgImage, styles.bgCircle] : styles.bgImage}
+      resizeMode="center"
+    />
+  );
 }
