@@ -1,8 +1,9 @@
 import React from "react";
 import { View } from "react-native";
 import { Image, ImageProps } from "expo-image";
-import { styles } from "./styles";
+import { createStyles } from "./styles";
 import { FontAwesome } from "@expo/vector-icons";
+import { useTheme } from "../../theme/useTheme.native";
 
 type LevelCardBGProps = ImageProps & {
   iconName: string;
@@ -10,6 +11,8 @@ type LevelCardBGProps = ImageProps & {
 };
 
 export function LevelCardBG({ iconName, level }: LevelCardBGProps) {
+  const c = useTheme();
+  const styles = createStyles(c);
   const emptyStars = () =>
     Array.from({ length: 5 - level }, (_, index) => (
       <FontAwesome key={5 - index} name="star" size={20} color="#000" />

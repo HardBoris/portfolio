@@ -1,18 +1,19 @@
 import React from "react";
 import { Text, View } from "react-native";
-import { styles } from "./styles";
+import { createStyles } from "./styles";
 import { ImageBG } from "../../components/ImageBG";
-import retrato from "../../../assets/bg_3x4.jpg";
+import bgLogo from "../../../assets/bg-flag.jpg";
 import { LinkerBG } from "../../components/LinkerBG";
+import { useTheme } from "../../theme/useTheme.native";
 
 export function Home() {
+  const c = useTheme();
+  const styles = createStyles(c);
   return (
     <View style={styles.homeContainer}>
-      <View style={styles.imageContainer}>
-        <ImageBG source={retrato} circle={true} />
-      </View>
+      <ImageBG source={bgLogo} circle={true} />
       <View style={styles.textContainer}>
-        <Text style={styles.texto}>Boris Gaibor</Text>
+        <Text style={styles.texto}>BG Solutions</Text>
       </View>
       <View style={styles.linkContainer}>
         <LinkerBG

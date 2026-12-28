@@ -2,10 +2,12 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Home } from "../screens/Home";
 import { Skills } from "../screens/Skills";
 import { FontAwesome } from "@expo/vector-icons";
+import { useTheme } from "../theme/useTheme.native";
 
 const { Navigator, Screen } = createBottomTabNavigator();
 
 export const PublicRoutes = () => {
+  const c = useTheme();
   return (
     <Navigator
       screenOptions={{
@@ -15,10 +17,13 @@ export const PublicRoutes = () => {
           overflow: "hidden",
           marginHorizontal: 5,
         },
-        tabBarActiveBackgroundColor: "blue",
-        tabBarActiveTintColor: "white",
-        tabBarInactiveBackgroundColor: "white",
-        tabBarInactiveTintColor: "blue",
+        tabBarStyle: { backgroundColor: c.superficie, borderTopColor: c.borde },
+        tabBarActiveBackgroundColor: c.accion,
+        tabBarActiveTintColor: c.sobreAccion,
+        tabBarInactiveBackgroundColor: c.superficie,
+        tabBarInactiveTintColor: c.marcaProfunda,
+        headerStyle: { backgroundColor: c.superficie },
+        headerTintColor: c.marcaProfunda,
       }}
     >
       <Screen

@@ -1,12 +1,20 @@
 import { StyleSheet } from "react-native";
+import { light } from "../../theme/colors";
 
-export const styles = StyleSheet.create({
-  bgImage: {
-    width: "100%",
-    height: "100%",
-    backgroundColor: "#e5e7eb",
-  },
-  bgCircle: {
-    borderRadius: "50%",
-  },
-});
+export const createStyles = (c: typeof light) =>
+  StyleSheet.create({
+    imageContainer: {
+      width: 200,
+      height: 200,
+      justifyContent: "center",
+      alignItems: "center",
+    },
+    bgImage: {
+      width: "100%",
+      height: "100%",
+      backgroundColor: c.fondo,
+    },
+    bgCircle: {
+      borderRadius: "50%",
+    },
+  });
